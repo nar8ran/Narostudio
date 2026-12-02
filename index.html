@@ -98,6 +98,25 @@
       color: #4f5668;
     }
 
+    .track-count {
+      display: inline-block;
+      margin: 18px auto 0;
+      padding: 7px 20px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: var(--card-shadow);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #6b7384;
+    }
+    .track-count .num {
+      font-size: 18px;
+      color: #222a3b;
+      margin: 0 3px;
+    }
+
     .filter-wrap {
       width: min(980px, 100%);
       margin: 0 auto 34px;
@@ -453,6 +472,8 @@
     なろが制作した楽曲を視聴できるサイトです。<br>
     タグ検索機能もございますので、ご依頼時の参考になれば幸いです。
   </p>
+
+  <div class="track-count">現在 <span class="num" id="trackCount">0</span> 曲掲載中</div>
 
   <div class="divider-bar"></div>
 
@@ -982,6 +1003,10 @@
 
     document.addEventListener('DOMContentLoaded', function() {
       const tracks = document.querySelectorAll('.track');
+
+      // 掲載数を自動カウント
+      const countEl = document.getElementById('trackCount');
+      if (countEl) countEl.textContent = tracks.length;
 
       tracks.forEach(track => {
         const audio = track.querySelector('audio');
